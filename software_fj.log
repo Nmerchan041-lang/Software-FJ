@@ -1,0 +1,97 @@
+2026-11-28 20:55:26,661 | INFO | Client registered: ana@example.com
+2026-11-28 20:55:26,668 | INFO | Client registered: luis@example.com
+2026-11-28 20:55:26,669 | ERROR | Simulation failed: 3. Reject invalid email
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 259, in attempt
+    operation()
+    ~~~~~~~~~^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 273, in <lambda>
+    lambda: Client("C003", "Maria Lopez", "email-invalid", "3001234567"))
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 70, in __init__
+    self.email = email
+    ^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 90, in email
+    raise ValidationError("Please enter a valid email address.")
+ValidationError: Please enter a valid email address.
+2026-11-28 20:55:26,721 | ERROR | Simulation failed: 4. Reject invalid phone
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 259, in attempt
+    operation()
+    ~~~~~~~~~^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 275, in <lambda>
+    lambda: Client("C004", "Pedro Diaz", "pedro@example.com", "123"))
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 71, in __init__
+    self.phone = phone
+    ^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 101, in phone
+    raise ValidationError("Phone must contain between 7 and 15 digits.")
+ValidationError: Phone must contain between 7 and 15 digits.
+2026-11-28 20:55:26,727 | ERROR | Simulation failed: 5. Reject duplicate email
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 259, in attempt
+    operation()
+    ~~~~~~~~~^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 277, in <lambda>
+    lambda: app.register_client(Client("C005", "Ana Duplicate", "ana@example.com", "3007654321")))
+            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 235, in register_client
+    raise DuplicateClientError(f"Email already registered: {client.email}")
+DuplicateClientError: Email already registered: ana@example.com
+2026-11-28 20:55:26,733 | ERROR | Simulation failed: 8. Reject invalid service duration
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 259, in attempt
+    operation()
+    ~~~~~~~~~^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 283, in <lambda>
+    lambda: app.services[0].calculate_cost(0))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 143, in calculate_cost
+    self.validate_parameters(quantity)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 156, in validate_parameters
+    raise ValidationError("Room reservation duration must be 1 to 12 hours.")
+ValidationError: Room reservation duration must be 1 to 12 hours.
+2026-11-28 20:55:26,736 | INFO | Reservation created: R001
+2026-11-28 20:55:26,738 | INFO | Reservation R001 confirmed.
+2026-11-28 20:55:26,739 | ERROR | Could not create reservation.
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 243, in create_reservation
+    reservation = Reservation(f"R{len(self.reservations)+1:03}", client, service, duration)
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 195, in __init__
+    service.validate_parameters(duration)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 167, in validate_parameters
+    raise ValidationError("Equipment rental quantity must be 1 to 10 days.")
+ValidationError: Equipment rental quantity must be 1 to 10 days.
+2026-11-28 20:55:26,741 | ERROR | Simulation failed: 11. Reject invalid reservation duration
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 243, in create_reservation
+    reservation = Reservation(f"R{len(self.reservations)+1:03}", client, service, duration)
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 195, in __init__
+    service.validate_parameters(duration)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 167, in validate_parameters
+    raise ValidationError("Equipment rental quantity must be 1 to 10 days.")
+ValidationError: Equipment rental quantity must be 1 to 10 days.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 259, in attempt
+    operation()
+    ~~~~~~~~~^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 289, in <lambda>
+    lambda: app.create_reservation(app.clients[0], app.services[1], 99))
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Documents\GitHub\Software-FJ\main.py", line 246, in create_reservation
+    raise ReservationError("Reservation could not be created.") from exc
+ReservationError: Reservation could not be created.
+2026-11-28 20:55:26,776 | INFO | Reservation R001 cancelled.
+2026-11-28 21:01:49,828 | INFO | Client registered: nmerchan@example.com
+2026-11-28 21:01:52,064 | INFO | Client registration form processed.
+2026-11-28 21:02:32,189 | INFO | Reservation created: R001
+2026-11-28 21:02:33,860 | INFO | Reservation creation form processed.
+2026-11-28 21:04:17,610 | INFO | Reservation R001 confirmed.
+2026-11-28 21:04:23,048 | INFO | Reservation R001 cancelled.
