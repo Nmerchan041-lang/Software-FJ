@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+software_fj.log
+.venv/
