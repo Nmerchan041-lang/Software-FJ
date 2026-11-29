@@ -48,17 +48,22 @@ The project includes custom exceptions, `try/except`, `try/except/else`, `try/ex
 - `Reservation`: client/service relationship, duration, status, confirmation and cancellation.
 - `SoftwareFJ`: in-memory lists and application operations.
 
-## Team members
-Update this section with the actual names and identification details required by your course:
-- Student 1:
-- Student 2:
-- Student 3:
-- Student 4:
-- Student 5:
+## Student Information
+
+**Student:** Natalia Merchan Polania
+
+**Academic program:** Systems Engineering
+
+**Course:** Programming (213023)
+
+**University:** Universidad Nacional Abierta y a Distancia (UNAD)
+
+**Project:** Software FJ – Customer, Services and Reservations Management System
+
+**Submission modality:** Individual submission (late submission opportunity).
 
 ## Use of artificial intelligence
-Update this declaration to accurately describe your process. Example:  
-"An AI assistant was used as support for planning, reviewing and explaining parts of the code. The student reviewed, tested and adapted the final implementation and is responsible for understanding and presenting the submitted work."
+Artificial intelligence tools were used as support during the planning, development, documentation and review of this project. They assisted with code explanations, troubleshooting and improvements to the graphical interface.
 
-## Important
-This is a starting implementation. Before submission, run it on your own computer, review the code, personalize the documentation, and ensure the GitHub repository contains the exact version you submit.
+The student reviewed the implementation, executed functional tests and verified the application's behavior. The final responsibility for the submitted project and understanding of its functionality belongs to the student.
+
